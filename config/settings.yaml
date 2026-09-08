@@ -1,0 +1,73 @@
+app:
+  name: legal-rag
+  env: dev                    # dev | prod
+
+llm:
+  provider: openai_compatible # openai_compatible | azure | ollama | mock
+  model: deepseek-chat
+  base_url: https://api.deepseek.com/v1
+  api_key_env: DEEPSEEK_API_KEY
+  temperature: 0.0
+  max_tokens: 2048
+
+embedding:
+  provider: local_bge         # local_bge | openai | azure | ollama | mock
+  model: BAAI/bge-m3
+  dimension: 1024
+  device: cuda                # cuda | cpu
+
+reranker:
+  provider: cross_encoder     # cross_encoder | llm | none
+  model: BAAI/bge-reranker-v2-m3
+  top_n: 10
+  timeout_s: 30
+
+vectorstore:
+  provider: chromadb          # chromadb | faiss | milvus
+  persist_dir: data/vectorstore
+  collection: legal_docs
+
+splitter:
+  provider: structure         # structure | recursive | table | fixed
+  chunk_size: 800
+  chunk_overlap: 100
+
+evaluator:
+  provider: ragas             # ragas | legal | custom
+  llm_judge: deepseek-chat    # 评测 judge 用 DeepSeek（OpenAI 兼容，密钥在 .env）
+  judge_provider: openai_compatible  # openai_compatible | ollama
+  judge_base_url: https://api.deepseek.com/v1
+  judge_api_key_env: DEEPSEEK_API_KEY
+  embedding_model: bge-m3     # ragas 指标所用 embedding（本地 Ollama）
+  embedding_host: http://localhost:11434
+  providers: [ragas, legal]   # EvalRunner 运行的评测器列表（RAGAS 四指标 + 法务扩展三指标）
+  golden_path: tests/fixtures/golden/golden.json
+  report_dir: runs/eval
+  baseline_path: runs/eval/baseline.json
+  regression_threshold: 0.05
+
+api:
+  host: 127.0.0.1
+  port: 8000
+
+observability:
+  trace: true
+  log_dir: logs/
+  db_path: runs/trace.db
+  dashboard_port: 8501
+
+generation:
+  answer_format: four_section   # 四段式：结论/依据/证据来源/不确定性说明
+  # system_prompt: ...          # 可选：覆盖默认系统提示词
+  # user_template: ...          # 可选：覆盖默认用户模板（含 {query}/{evidence} 占位符）
+
+retrieval:
+  top_k_recall: 50
+  top_k_rerank: 10
+  top_k_final: 5
+  rrf_k: 60
+
+security:
+  enable_permission_filter: true
+  enable_redaction: true
+  audit_log: true

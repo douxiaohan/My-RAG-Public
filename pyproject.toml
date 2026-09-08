@@ -1,0 +1,42 @@
+[project]
+name = "legal-rag"
+version = "0.1.0"
+description = "面向法务文档的企业级检索式问答引擎（RAG）"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "PyYAML>=6.0",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+loader = ["python-docx>=1.1", "openpyxl>=3.1", "python-pptx>=0.6.23"]
+llm = ["openai>=1.40", "ollama>=0.2"]
+embedding = ["sentence-transformers>=2.7", "openai>=1.40", "ollama>=0.2"]
+reranker = ["sentence-transformers>=2.7"]
+vectorstore = ["chromadb>=0.5", "faiss-cpu>=1.8"]
+milvus = ["pymilvus>=2.4"]
+sparse = ["rank-bm25>=0.2", "jieba>=0.42"]
+eval = ["ragas>=0.1"]
+api = ["fastapi>=0.110", "uvicorn>=0.29"]
+dashboard = ["streamlit>=1.36"]
+dev = ["pytest>=8.0", "pytest-mock>=3.12", "pytest-asyncio>=0.23"]
+
+[project.scripts]
+legal-rag = "legal_rag.__main__:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+pythonpath = ["src"]
+markers = [
+    "integration: 集成测试（可能使用真实后端）",
+    "e2e: 端到端测试",
+]

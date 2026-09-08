@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# 虚拟环境
+.venv/
+venv/
+
+# 环境变量（敏感信息，不入库）
+.env
+
+# 私有 / 个人材料（面试笔记等，绝不入库）
+面试材料.md
+
+# 本机开发配置（权限白名单含本机路径，不入库）
+.claude/
+
+# 运行产物与派生数据
+logs/
+runs/
+*.db
+*.sqlite3
+data/parsed/
+data/vectorstore/
+data/raw/
+data/ingest_manifest.json
+
+# 法律语料（公开来源，体量大，不随仓库分发，自行获取）
+国家法律法规数据库/
+
+# 临时工作目录（上游仓库克隆 + 一次性转换脚本）
+.tmp_laws/
+
+# IDE / 编辑器
+.idea/
+.vscode/
+*.swp
+
+# OS
+Thumbs.db
+.DS_Store

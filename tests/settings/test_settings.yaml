@@ -1,0 +1,50 @@
+app:
+  name: legal-rag
+  env: test
+
+llm:
+  provider: mock            # mock：确定输出，不联网
+  model: mock-model
+
+embedding:
+  provider: mock
+  dimension: 8
+
+reranker:
+  provider: none
+
+vectorstore:
+  provider: memory          # 内存向量库，无需外部服务
+  collection: test
+
+splitter:
+  provider: structure
+  chunk_size: 200
+  chunk_overlap: 20
+
+evaluator:
+  provider: custom
+
+api:
+  host: 127.0.0.1
+  port: 8000
+
+observability:
+  trace: true
+  log_dir: logs/
+  db_path: runs/test-trace.db
+  dashboard_port: 8501
+
+generation:
+  answer_format: four_section
+
+retrieval:
+  top_k_recall: 10
+  top_k_rerank: 10
+  top_k_final: 5
+  rrf_k: 60
+
+security:
+  enable_permission_filter: true
+  enable_redaction: true
+  audit_log: true
