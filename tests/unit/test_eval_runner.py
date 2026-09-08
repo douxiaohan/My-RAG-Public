@@ -51,8 +51,8 @@ def test_merge_scores_merges_and_overwrites():
 def test_run_merges_and_counts():
     runner = EvalRunner([MockEvaluator(), LegalEvaluator()])
     report = runner.run()
-    assert report.evaluated == 15
-    assert report.categories == {"合同": 3, "制度": 3, "风控": 3, "案例": 3, "反例": 3}
+    assert report.evaluated == 30
+    assert report.categories == {"合同": 7, "制度": 6, "风控": 6, "案例": 6, "反例": 5}
     assert set(report.scores) >= {"citation_rate", "hallucination_rate", "clause_hit_rate"}
     assert report.details.get("errors") == {}
 
@@ -72,7 +72,7 @@ def test_run_and_save_writes_summary_and_report(tmp_path):
     assert summary.exists() and md.exists()
 
     data = json.loads(summary.read_text(encoding="utf-8"))
-    assert data["evaluated"] == 15
+    assert data["evaluated"] == 30
     assert "scores" in data and data["scores"]["citation_rate"] == report.scores["citation_rate"]
     assert "法务文档 RAG 评测报告" in md.read_text(encoding="utf-8")
 

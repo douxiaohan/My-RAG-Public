@@ -27,8 +27,8 @@ def test_golden_set_covers_all_categories():
     counts = categories_of(load_golden_set(FIXTURE))
     assert set(counts) == set(CATEGORIES)
     assert all(counts[c] >= 1 for c in CATEGORIES)
-    assert counts["合同"] == 3
-    assert counts["反例"] == 3
+    assert counts["合同"] == 7
+    assert counts["反例"] == 5
 
 
 def test_every_sample_has_nonempty_question_and_valid_category():

@@ -55,9 +55,22 @@ def _install_fake_ragas(monkeypatch, scores=None):
     datasets.Sequence = _Dummy
     datasets.Value = _Dummy
 
+    # ragas judge/embedding 默认走 langchain_community（Ollama），延迟导入发生在
+    # evaluate 内，需一并注入 fake，否则缺依赖抛 ConfigError。
+    chat_models = types.ModuleType("langchain_community.chat_models")
+    chat_models.ChatOllama = _Dummy
+    embeddings = types.ModuleType("langchain_community.embeddings")
+    embeddings.OllamaEmbeddings = _Dummy
+    langchain_community = types.ModuleType("langchain_community")
+    langchain_community.chat_models = chat_models
+    langchain_community.embeddings = embeddings
+
     monkeypatch.setitem(sys.modules, "ragas", ragas)
     monkeypatch.setitem(sys.modules, "ragas.run_config", run_config)
     monkeypatch.setitem(sys.modules, "datasets", datasets)
+    monkeypatch.setitem(sys.modules, "langchain_community", langchain_community)
+    monkeypatch.setitem(sys.modules, "langchain_community.chat_models", chat_models)
+    monkeypatch.setitem(sys.modules, "langchain_community.embeddings", embeddings)
 
 
 def _force_ragas_missing(monkeypatch):
