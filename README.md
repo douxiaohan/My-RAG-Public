@@ -1,4 +1,8 @@
-# legal-rag
+# My-RAG-Public
+## legal-rag
+Enterprise RAG for legal documents — pluggable components, auditable & traceable, low hallucination, fully local observability
+
+本人AI Coding的第一个项目希望向大家多多学习，点点star
 
 面向**法务文档**的企业级检索式问答引擎（RAG），解决「依据文档的问答」问题。
 
