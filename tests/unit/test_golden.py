@@ -20,7 +20,7 @@ FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "golden" / "golden.
 
 def test_golden_set_loads_fixture():
     samples = load_golden_set(FIXTURE)
-    assert len(samples) == 15
+    assert len(samples) == 30
 
 
 def test_golden_set_covers_all_categories():
